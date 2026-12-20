@@ -20,7 +20,12 @@ const ProjectCard = ({ project, index, isMobile }) => {
       <motion.div
         {...(isMobile
           ? {}
-          : { variants: fadeIn("up", "spring", index * 0.5, 0.75) })}
+          : {
+              variants: fadeIn("up", "spring", index * 0.5, 0.75),
+              initial: "hidden",
+              whileInView: "show",
+              viewport: { once: true, amount: 0.1 },
+            })}
         className="bg-tertiary p-5 rounded-md"
       >
         <div className="relative w-full h-[230px]">
