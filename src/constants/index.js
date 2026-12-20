@@ -187,6 +187,27 @@ const testimonials = [
 
 const projects = [
   {
+    name: "Idle RPG Clicker",
+    description:
+      "A browser game about building a party, evolving heroes, collecting gear and fighting through waves of monsters. Play directly in the browser.",
+    tags: [
+      {
+        name: "javascript",
+        color: "green-text-gradient",
+      },
+      {
+        name: "html",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "game",
+        color: "blue-text-gradient",
+      },
+    ],
+    image: "/game/assets/icon.png",
+    live_demo_link: "/game/",
+  },
+  {
     name: "Threads App Clone - FullStack MERN | Next.js 13, Typescript, MongoDB",
     description: `Introducing Threads-inspired app, powered by the MERN stack.
 

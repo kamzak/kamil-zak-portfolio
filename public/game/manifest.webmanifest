@@ -1,0 +1,12 @@
+{
+  "name": "Gra wideo — Kamil i drużyna",
+  "short_name": "Gra wideo",
+  "lang": "pl-PL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10142b",
+  "theme_color": "#10142b",
+  "icons": [{"src":"./assets/icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]
+}
