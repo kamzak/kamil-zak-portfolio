@@ -1,4 +1,4 @@
-const CACHE = 'gra-wideo-ios-v4';
+const CACHE = 'gra-wideo-ios-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './assets/icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));

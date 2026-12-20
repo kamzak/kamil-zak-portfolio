@@ -68,31 +68,48 @@
   .arena-col{ width:100%; }
   body.fight-active{ height:100dvh; overflow:hidden; overscroll-behavior:none; }
   body.fight-active .wrap{
-    height:100dvh; min-height:0; display:flex; flex-direction:column; overflow:hidden;
-    padding:max(env(safe-area-inset-top,0px),10px) 10px calc(72px + max(env(safe-area-inset-bottom,0px),10px));
+    position:relative; height:100dvh; min-height:0; overflow:hidden; padding:0 10px;
   }
-  body.fight-active .hud{ flex:0 0 auto; position:relative; top:auto; }
-  body.fight-active .layout{ flex:1 1 80dvh; min-height:0; margin-top:6px; overflow:hidden; }
+  body.fight-active .hud{
+    position:absolute; top:max(env(safe-area-inset-top,0px),10px); left:10px; right:10px; z-index:30;
+  }
+  body.fight-active .layout{
+    position:absolute; top:max(env(safe-area-inset-top,0px),10px); right:0; bottom:calc(72px + max(env(safe-area-inset-bottom,0px),10px)); left:0;
+    min-height:0; margin:0; overflow:hidden;
+  }
   body.fight-active .side-col,
   body.fight-active #panel-walka,
   body.fight-active .arena-col{ height:100%; min-height:0; }
-  body.fight-active .arena-card{ height:100%; display:flex; flex-direction:column; }
+  body.fight-active .arena-card{ position:relative; height:100%; display:block; }
   body.fight-active .arena-head,
   body.fight-active .pips,
   body.fight-active .fx-line,
   body.fight-active .mode-bar,
   body.fight-active .skill-bar,
-  body.fight-active .enemy-bar{ flex:0 0 auto; }
-  body.fight-active .fx-line{ height:30px; min-height:30px; max-height:30px; overflow:hidden; flex-wrap:nowrap; white-space:nowrap; }
+  body.fight-active .enemy-bar{ position:absolute; z-index:3; box-sizing:border-box; }
+  body.fight-active .arena-head{
+    top:84px; left:0; right:0; height:40px; min-height:40px; overflow:hidden;
+    background:linear-gradient(180deg,rgba(23,28,58,.98),rgba(23,28,58,.82),transparent);
+  }
+  body.fight-active .pips{ top:124px; left:0; right:0; height:14px; padding:2px 12px; pointer-events:none; }
+  body.fight-active .fx-line{
+    top:142px; left:10px; right:10px; height:30px; min-height:30px; max-height:30px;
+    overflow:hidden; flex-wrap:nowrap; white-space:nowrap; background:rgba(23,28,58,.55); border-radius:12px;
+  }
   body.fight-active .fx-line:empty{ display:flex; visibility:hidden; }
   body.fight-active .fx-chip{ flex:0 0 30px; width:30px; height:24px; padding:2px; display:grid; place-items:center; font-size:16px; }
-  body.fight-active .mode-bar{ height:34px; min-height:34px; max-height:34px; box-sizing:border-box; margin-top:4px; padding:3px 8px; overflow:hidden; }
+  body.fight-active .mode-bar{ top:176px; left:8px; right:8px; height:34px; min-height:34px; max-height:34px; margin-top:4px; padding:3px 8px; overflow:hidden; }
   body.fight-active .mode-bar[hidden]{ display:flex; visibility:hidden; }
-  body.fight-active .skill-bar{ height:62px; min-height:62px; box-sizing:border-box; padding-top:5px; }
-  body.fight-active .canvas-box{ flex:1 1 0; min-height:0; }
+  body.fight-active .skill-bar{
+    right:0; bottom:100px; left:0; height:62px; min-height:62px; padding-top:5px;
+    background:linear-gradient(180deg,transparent,rgba(23,28,58,.86));
+  }
+  body.fight-active .canvas-box{ position:absolute; inset:0; min-height:0; }
   body.fight-active canvas#arena{ width:100%; height:100%; aspect-ratio:auto; }
-  body.fight-active .enemy-bar{ height:120px; min-height:120px; max-height:120px; box-sizing:border-box; padding-top:5px; padding-bottom:5px; overflow:hidden; }
-  body.fight-active .arena-head{ height:40px; min-height:40px; box-sizing:border-box; overflow:hidden; }
+  body.fight-active .enemy-bar{
+    right:0; bottom:0; left:0; height:100px; min-height:100px; max-height:100px;
+    padding:5px 14px; overflow:hidden; background:rgba(23,28,58,.9);
+  }
   body.fight-active .arena-head .sub{ display:none; }
   body.fight-active .arena-head h1{ overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   body.fight-active .enemy-tags{ height:25px; min-height:25px; margin-top:3px; flex-wrap:nowrap; overflow:hidden; }
