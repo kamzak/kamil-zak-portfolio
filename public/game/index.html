@@ -69,10 +69,10 @@
   body.fight-active{ height:100dvh; overflow:hidden; overscroll-behavior:none; }
   body.fight-active .wrap{
     height:100dvh; min-height:0; display:flex; flex-direction:column; overflow:hidden;
-    padding:max(env(safe-area-inset-top,0px),10px) 10px calc(88px + max(env(safe-area-inset-bottom,0px),10px));
+    padding:max(env(safe-area-inset-top,0px),10px) 10px calc(72px + max(env(safe-area-inset-bottom,0px),10px));
   }
   body.fight-active .hud{ flex:0 0 auto; position:relative; top:auto; }
-  body.fight-active .layout{ flex:1 1 auto; min-height:0; margin-top:8px; overflow:hidden; }
+  body.fight-active .layout{ flex:1 1 80dvh; min-height:0; margin-top:6px; overflow:hidden; }
   body.fight-active .side-col,
   body.fight-active #panel-walka,
   body.fight-active .arena-col{ height:100%; min-height:0; }
@@ -3983,7 +3983,8 @@ function drawHeroField(id,t,unit){
         idleRot-phase.lunge*(anim.przemekSpin?0.32:0.17)-spinK*0.25,
         1, idleScaleY*phase.squash);
     }else{
-      drawSprite(atk>0.35&&atk<0.85?IMG.kick:IMG.przemek,f.x,f.y,h,false,
+      var isKicking=atk>0.35&&atk<0.85;
+      drawSprite(isKicking?IMG.kick:IMG.przemek,f.x,f.y,h,!isKicking,
         phase.lunge*unit*(anim.przemekSpin?0.08:0.052)+skillLunge,
         idleY,idleRot,1,idleScaleY*phase.squash);
     }
