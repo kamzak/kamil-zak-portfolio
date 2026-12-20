@@ -48,12 +48,12 @@
   }
   @media (max-width:520px){
     .hud{ gap:5px; padding:6px; top:5px; }
-    .hud .stat b{ font-size:16px; }
-    .hud .stat span{ font-size:8.5px; letter-spacing:0; white-space:nowrap; }
+    .hud .stat b{ font-size:clamp(14px,3.8vw,16px); }
+    .hud .stat > span{ font-size:clamp(7px,2vw,8.5px); line-height:1.1; letter-spacing:0; white-space:normal; }
     .hud .iconbtn{ width:40px; min-height:40px; font-size:16px; }
   }
   .hud .stat b{ display:block; font-size:19px; line-height:1.15; font-variant-numeric:tabular-nums; }
-  .hud .stat span{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .hud .stat > span{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
   .hud .coins b{ color:var(--gold); }
   .hud .iconbtn{
     flex:0 0 auto; width:46px; min-height:46px; border-radius:12px; border:1px solid var(--line);
@@ -106,6 +106,7 @@
     box-shadow:0 18px 40px rgba(0,0,0,.35);
   }
   .arena-head{ display:flex; align-items:center; gap:8px; padding:10px 12px 4px; }
+  .arena-head > div:last-child{ flex:1; min-width:0; }
   .stage-nav{ display:flex; align-items:center; gap:6px; }
   .stage-nav button{
     width:38px; height:38px; border-radius:10px; border:1px solid var(--line);
@@ -1917,11 +1918,28 @@ var canvas=$("arena"),ctx=canvas.getContext("2d");
 var W=640,H=480;
 function resizeCanvas(){
   var r=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
-  W=Math.max(300,r.width);H=Math.max(260,r.height);
-  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  var nextW=Math.max(1,r.width),nextH=Math.max(1,r.height);
+  var pixelW=Math.round(nextW*dpr),pixelH=Math.round(nextH*dpr);
+  if(Math.abs(W-nextW)<0.5&&Math.abs(H-nextH)<0.5&&canvas.width===pixelW&&canvas.height===pixelH)return;
+  W=nextW;H=nextH;
+  canvas.width=pixelW;canvas.height=pixelH;
   ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-window.addEventListener("resize",resizeCanvas);
+var canvasResizePending=false;
+function scheduleCanvasResize(){
+  if(canvasResizePending)return;
+  canvasResizePending=true;
+  requestAnimationFrame(function(){canvasResizePending=false;resizeCanvas();});
+}
+window.addEventListener("resize",scheduleCanvasResize);
+window.addEventListener("orientationchange",function(){setTimeout(scheduleCanvasResize,120);});
+window.addEventListener("pageshow",scheduleCanvasResize);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")scheduleCanvasResize();});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",scheduleCanvasResize);
+if(typeof ResizeObserver!=="undefined"){
+  var arenaResizeObserver=new ResizeObserver(scheduleCanvasResize);
+  arenaResizeObserver.observe(canvas.parentElement);
+}
 
 function firstTime(key,html,sub){
   if(S.seen[key])return;
@@ -3965,7 +3983,7 @@ function drawHeroField(id,t,unit){
         idleRot-phase.lunge*(anim.przemekSpin?0.32:0.17)-spinK*0.25,
         1, idleScaleY*phase.squash);
     }else{
-      drawSprite(atk>0.35&&atk<0.85?IMG.kick:IMG.przemek,f.x,f.y,h,true,
+      drawSprite(atk>0.35&&atk<0.85?IMG.kick:IMG.przemek,f.x,f.y,h,false,
         phase.lunge*unit*(anim.przemekSpin?0.08:0.052)+skillLunge,
         idleY,idleRot,1,idleScaleY*phase.squash);
     }
@@ -5404,7 +5422,7 @@ $("tabs").querySelectorAll("[data-tab]").forEach(function(btn){
   btn.addEventListener("click",function(){
     activeTab=btn.dataset.tab;
     document.body.classList.toggle("fight-active",activeTab==="walka"&&started);
-    if(activeTab==="walka"&&started)setTimeout(resizeCanvas,0);
+     if(activeTab==="walka"&&started)scheduleCanvasResize();
     $("tabs").querySelectorAll("[data-tab]").forEach(function(b){
       b.setAttribute("aria-selected",b.dataset.tab===activeTab?"true":"false");});
     document.querySelectorAll(".panel").forEach(function(p){
@@ -5556,7 +5574,7 @@ $("play-btn").addEventListener("click",function(){
   document.body.classList.toggle("fight-active",activeTab==="walka");
   $("start-overlay").hidden=true;
   beep(660,0.12,"sine",0.05,990);
-  resizeCanvas();
+   scheduleCanvasResize();
   ensureDaily();ensureStageModifier();
   var mod=currentModifier();
   if(mod)toast(mod.icon+" Modyfikator etapu "+S.stage+": "+mod.name,mod.desc+".");
@@ -6022,11 +6040,11 @@ if(hasSavedProgress){
 }
 updateSaveStatus();
 ensureDaily();ensureStageModifier();
-resizeCanvas();
+scheduleCanvasResize();
 spawnWave();
 renderAll();
 requestAnimationFrame(loop);
-setTimeout(resizeCanvas,60);
+setTimeout(scheduleCanvasResize,60);
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});</script>
 </body>
