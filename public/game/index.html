@@ -96,9 +96,8 @@
     position:absolute !important; top:142px !important; right:0; bottom:auto !important; left:0;
     height:50px; min-height:50px; padding:3px 8px 2px; background:transparent;
   }
-  body.fight-active .skill-btn{ min-height:42px; border-radius:11px; padding:3px 2px; font-size:10px; }
-  body.fight-active .skill-btn .sic{ font-size:16px; }
-  body.fight-active .skill-btn small{ font-size:9px; }
+  body.fight-active .skill-btn{ width:46px; min-height:46px; border-radius:15px; padding:3px; }
+  body.fight-active .skill-btn .sic{ font-size:27px; }
   body.fight-active .fx-line{
     top:194px; left:10px; right:auto; width:max-content; max-width:calc(100% - 20px);
     height:22px; min-height:22px; max-height:22px; padding:0; overflow:hidden; flex-wrap:nowrap;
@@ -218,16 +217,20 @@
   /* Skille postaci nad areną */
   .skill-bar{ display:grid; grid-template-columns:repeat(4,1fr); gap:7px; padding:8px 12px 2px; }
   .skill-btn{
-    position:relative; overflow:hidden; min-height:54px; border-radius:14px;
-    border:2px solid var(--line); background:var(--panel2); padding:5px 3px 4px;
-    font-weight:900; font-size:11.5px; line-height:1.2; color:var(--ink);
+    position:relative; justify-self:center; width:56px; aspect-ratio:1; overflow:hidden; min-height:0;
+    display:grid; place-items:center; border-radius:18px; border:2px solid var(--skill-color,var(--line));
+    background:var(--panel2); padding:3px; color:var(--ink);
+    box-shadow:0 5px 14px rgba(0,0,0,.28);
   }
-  .skill-btn .sic{ display:block; font-size:18px; line-height:1.05; }
-  .skill-btn small{ display:block; color:var(--muted); font-weight:800; font-size:10.5px; margin-top:1px; }
-  .skill-btn.ready{ border-color:var(--gold2); box-shadow:0 0 0 2px rgba(255,217,77,.35), 0 6px 16px rgba(0,0,0,.35); }
+  .skill-btn[data-hero="kamil"]{ --skill-color:var(--gold); }
+  .skill-btn[data-hero="marta"]{ --skill-color:var(--blue); }
+  .skill-btn[data-hero="gufi"]{ --skill-color:var(--green); }
+  .skill-btn[data-hero="przemek"]{ --skill-color:var(--pink); }
+  .skill-btn .sic{ display:block; font-size:30px; line-height:1; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)); }
+  .skill-btn.ready{ box-shadow:0 0 0 2px var(--skill-color),0 0 18px var(--skill-color),0 6px 16px rgba(0,0,0,.35); }
   .skill-btn .cd{
     position:absolute; inset:auto 0 0 0; background:rgba(8,10,26,.72); color:#fff;
-    font-size:15px; font-weight:900; display:grid; place-items:center; pointer-events:none;
+    font-size:14px; font-weight:900; display:grid; place-items:center; pointer-events:none;
   }
   .skill-btn.locked{ opacity:.55; }
   .mode-bar{
@@ -731,10 +734,10 @@
 
       <nav class="tabs" role="tablist" aria-label="Zakładki gry" id="tabs">
         <button type="button" role="tab" data-tab="walka" aria-selected="true"><span class="tic" aria-hidden="true">⚔️</span>Walka</button>
+        <button type="button" role="tab" data-tab="ulepszenia" aria-selected="false"><span class="tic" aria-hidden="true">⬆️</span>Ulepszenia<span class="badge" id="badge-upg" hidden>!</span></button>
         <button type="button" role="tab" data-tab="mapa" aria-selected="false"><span class="tic" aria-hidden="true">🗺️</span>Mapa<span class="badge" id="badge-map" hidden>!</span></button>
         <button type="button" role="tab" data-tab="druzyna" aria-selected="false"><span class="tic" aria-hidden="true">👥</span>Drużyna<span class="badge" id="badge-team" hidden>!</span></button>
         <button type="button" role="tab" data-tab="ekwipunek" aria-selected="false"><span class="tic" aria-hidden="true">🎒</span>Ekwipunek<span class="badge" id="badge-inv" hidden>!</span></button>
-        <button type="button" role="tab" data-tab="ulepszenia" aria-selected="false"><span class="tic" aria-hidden="true">⬆️</span>Ulepszenia<span class="badge" id="badge-upg" hidden>!</span></button>
         <button type="button" role="tab" data-tab="statystyki" aria-selected="false"><span class="tic" aria-hidden="true">📊</span>Statystyki</button>
       </nav>
 
@@ -1979,10 +1982,10 @@ function firstTime(key,html,sub){
    Etap to 10 pokonanych wrogów w falach; boss + 2 pomocników. */
 function heroField(id){
   var unit=Math.min(W,H);
-  if(id==="przemek")return {x:W*0.095,y:H*0.78,h:unit*0.325,row:0};
-  if(id==="marta")return {x:W*0.285,y:H*0.78,h:unit*0.295,row:0};
-  if(id==="gufi")return {x:W*0.12,y:H*0.94,h:unit*0.245,row:1};
-  return {x:W*0.34,y:H*0.94,h:unit*0.345,row:1}; /* kamil */
+  if(id==="przemek")return {x:W*0.095,y:H*0.75,h:unit*0.325,row:0};
+  if(id==="marta")return {x:W*0.285,y:H*0.75,h:unit*0.295,row:0};
+  if(id==="gufi")return {x:W*0.12,y:H*0.91,h:unit*0.245,row:1};
+  return {x:W*0.34,y:H*0.91,h:unit*0.345,row:1}; /* kamil */
 }
 function companionPos(id){return heroField(id==="hero"?"kamil":id);}
 /* Wrogowie w siatce 3 rzędy x 2 kolumny — mniejsi i z odstępami,
@@ -2603,7 +2606,7 @@ function renderSkillBar(){
   EQ_CHARS.forEach(function(c){
     var lvl=charLevel(c.id),skill=SKILLS[c.id];
     var btn=document.createElement("button");
-    btn.type="button";btn.className="skill-btn";
+    btn.type="button";btn.className="skill-btn";btn.dataset.hero=c.id;
     var locked=lvl<10,cd=skillCd[c.id];
     if(locked)btn.classList.add("locked");
     if(!locked&&cd<=0)btn.classList.add("ready");
@@ -2613,8 +2616,6 @@ function renderSkillBar(){
     btn.setAttribute("aria-label",skill.name+" — "+c.name+
       (locked?", odblokowanie na poziomie 10":cd>0?", gotowy za "+Math.ceil(cd)+" s":", gotowy"));
     btn.innerHTML='<span class="sic" aria-hidden="true">'+skill.icon+"</span>"+
-      skill.short+(skillEvoLevel(c.id)?" ✦"+skillEvoLevel(c.id):"")+"<small>"+c.name+
-      (locked?" • poz. 10":" • "+Math.round(skillCooldown(c.id))+" s")+"</small>"+
       (!locked&&cd>0?'<span class="cd" style="height:'+
         Math.min(100,cd/skillCooldown(c.id)*100)+'%">'+Math.ceil(cd)+"</span>":"");
     btn.addEventListener("click",function(){useSkill(c.id);});
